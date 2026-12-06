@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import './App.css'
 
 
 export function App() {
@@ -35,15 +36,23 @@ console.log(politicians)
   return (
     <>
     <h1>POLITICIANS</h1>
-    {politicians.map ((politician) => (
-      <div className='p-card' key={politician.id}>
-        <h2>Name:{politicians.name}</h2>
-        <img src={politician.image} alt={politician.image} />
-        <h3>Position:{politician.position}</h3>
-        <p>Biography:{politician.biography}</p>
+   <div className="politicians-container">
+    {politicians.map((politician) => (
+    <div className="politician-card" key={politician.id}>
+
+      <div className="politician-left">
+        <h2>{politician.name}</h2>
+        <img src={politician.image} alt={politician.name} />
       </div>
-    
-    ))}
+
+      <div className="politician-right">
+        <h3>{politician.position}</h3>
+        <p>{politician.biography}</p>
+      </div>
+
+    </div>
+  ))}
+    </div>
    
     </>
     
