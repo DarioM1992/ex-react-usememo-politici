@@ -1,6 +1,24 @@
 import { useState, useEffect , useMemo , memo} from 'react';
 import './App.css'
 
+const PoliticianCard = memo(({name, image, position, biography}) => {
+  console.log("PoliticianCard")
+  return(
+      <div className="politician-card">
+
+      <div className="politician-left">
+        <h2>{name}</h2>
+        <img src={image} alt={name} />
+      </div>
+
+      <div className="politician-right">
+        <p>{position}</p>
+        <p>{biography}</p>
+      </div>
+
+    </div>
+  )
+});
 
 export function App() {
 
@@ -8,6 +26,7 @@ const [politicians,setPoliticians] = useState ([]);
 const [isLoading, setIsLoading] = useState(true);
 const [error, setError] = useState(null);
 const [search, setSearch] = useState("");
+
 
 
 const API_URL ='http://localhost:3333/politicians';
@@ -54,19 +73,7 @@ const filteredPoliticians = useMemo(() => {
     <h1>POLITICIANS</h1>
    <div className="politicians-container">
     {filteredPoliticians.map((politician) => (
-    <div className="politician-card" key={politician.id}>
-
-      <div className="politician-left">
-        <h2>{politician.name}</h2>
-        <img src={politician.image} alt={politician.name} />
-      </div>
-
-      <div className="politician-right">
-        <h3>{politician.position}</h3>
-        <p>{politician.biography}</p>
-      </div>
-
-    </div>
+      <PoliticianCard key={politician.id} {...politician} />
   ))}
     </div>
    
