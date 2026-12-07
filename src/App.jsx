@@ -48,7 +48,16 @@ useEffect(() => {
       });
   }, []);
 
-console.log(politicians)
+const positions = useMemo(() => {
+  const uniquePositions = [];
+  politicians.forEach( p => {
+    if(!uniquePositions.includes(p.position)){
+      uniquePositions.push(p.position);
+    }
+  });
+  return uniquePositions;
+},[politicians]);
+
 
 const filteredPoliticians = useMemo(() => {
   return politicians.filter((politician) => {
