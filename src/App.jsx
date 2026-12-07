@@ -1,4 +1,4 @@
-import { useState, useEffect , useMemo } from 'react';
+import { useState, useEffect , useMemo , memo} from 'react';
 import './App.css'
 
 
@@ -36,7 +36,8 @@ const filteredPoliticians = useMemo(() => {
     const searchText = search.toLowerCase();
 
     return (
-      politician.name.toLowerCase().includes(searchText)
+      politician.name.toLowerCase().includes(searchText) ||
+      politician.biography.toLowerCase().includes(searchText)
     );
   });
 }, [politicians, search]);
@@ -48,7 +49,7 @@ const filteredPoliticians = useMemo(() => {
       type="text"
       placeholder="Cerca un politico..."
       value={search}
-      onChange={(e) => setSearch(e.target.value)}
+      onChange={(e) => setSearch(e.target.value)} 
     />
     <h1>POLITICIANS</h1>
    <div className="politicians-container">
