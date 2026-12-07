@@ -26,6 +26,7 @@ const [politicians,setPoliticians] = useState ([]);
 const [isLoading, setIsLoading] = useState(true);
 const [error, setError] = useState(null);
 const [search, setSearch] = useState("");
+const [selectedPosition,setSelectedPosition] = useState("");
 
 
 
@@ -63,12 +64,17 @@ const filteredPoliticians = useMemo(() => {
   return politicians.filter((politician) => {
     const searchText = search.toLowerCase();
 
-    return (
+    const isSearchValid = 
       politician.name.toLowerCase().includes(searchText) ||
-      politician.biography.toLowerCase().includes(searchText)
-    );
+      politician.biography.toLowerCase().includes(searchText);
+
+    const isPositionValid = 
+    selectedPosition === '' ||
+    selectedPosition === politician.position;
+
+    return isPositionValid && isSearchValid;
   });
-}, [politicians, search]);
+}, [politicians, search, selectedPosition]);
 
 
   return (
@@ -79,6 +85,11 @@ const filteredPoliticians = useMemo(() => {
       value={search}
       onChange={(e) => setSearch(e.target.value)} 
     />
+    <select value={selectedPosition} onChange={e => setSelectedPosition(e.target.value)}>
+      {positions.map((position, i) => (
+        <option key={i} value={position}>{position}</option>
+      ))}
+    </select>
     <h1>POLITICIANS</h1>
    <div className="politicians-container">
     {filteredPoliticians.map((politician) => (
